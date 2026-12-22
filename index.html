@@ -89,6 +89,9 @@
   footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
   @media (max-width:560px){body{font-size:17px} header.top h1{font-size:24px} .poem{column-gap:1em;font-size:16px} .bar nav{display:none}}
   @media print{.bar,.actions,button{display:none!important} body{background:#fff} .q{break-inside:avoid}}
+  .passage{background:#fff;color:#1d2433;border-left:5px solid #7C3AED;border-radius:12px;padding:8px 20px;margin:12px 0}
+  .stem u{text-decoration-thickness:2px;text-underline-offset:4px}
+  .part{scroll-margin-top:64px}
 </style>
 </head>
 <body>
@@ -96,11 +99,11 @@
 <header class="top">
   <div class="wrap" style="padding-bottom:0">
     <h1>แนวข้อสอบภาษาอังกฤษ ม.6</h1>
-    <p>Vocabulary · 4 Future Tenses · so that / in case · ตามแนวข้อสอบที่ครูให้ · <a href="summary.html" style="color:#fff;font-weight:700">📘 อ่านสรุปรายข้อ</a></p>
+    <p>อ33102 · 42 ข้อ · เวลา 60 นาที · <a href="summary.html" style="color:#fff;font-weight:700">📘 อ่านสรุปรายข้อ</a></p>
     <div class="meta">
-      <span class="chip">ปรนัย 30 ข้อ × 1 = 30 คะแนน</span>
+      <span class="chip">ปรนัย 40 ข้อ × 1 = 40 คะแนน</span>
       <span class="chip">อัตนัย 2 ข้อ × 4 = 8 คะแนน</span>
-      <span class="chip">รวม 38 คะแนน</span>
+      <span class="chip">รวม 48 คะแนน</span>
     </div>
     <div class="namebox">
       <input id="name" placeholder="ชื่อ-สกุล" aria-label="ชื่อ-สกุล">
@@ -112,27 +115,21 @@
 <div class="bar">
   <div class="wrap">
     <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
-    <small id="progtxt">ตอบแล้ว 0/30</small>
-    <nav><a href="#part1">ปรนัย</a><a href="#part3">เขียนตอบ</a></nav>
+    <small id="progtxt">ตอบแล้ว 0/40</small>
+    <nav><a href="#sec1">ศัพท์</a><a href="#sec2">อนาคต</a><a href="#sec3">จับผิด</a><a href="#sec4">สนทนา</a><a href="#sec5">อ่าน</a><a href="#part3">เขียนตอบ</a></nav>
   </div>
 </div>
 
 <main class="wrap">
-  <h2 class="part" id="part1"><span class="tag" style="background:var(--lit)">ตอนที่ 1</span> Vocabulary (ข้อ 1–10) และ 4 Future Tenses (ข้อ 11–20)</h2>
-  <p class="lead">เลือกคำตอบที่ถูกที่สุดเพียงข้อเดียว คำตอบบันทึกอัตโนมัติ ปิดหน้าแล้วกลับมาทำต่อได้</p>
-  <div id="lit"></div>
-
-  <h2 class="part" id="part2"><span class="tag" style="background:var(--lang)">ตอนที่ 2</span> โครงสร้าง Future Tenses และ so that / in case (ข้อ 21–30)</h2>
-  <p class="lead">เลือกคำตอบที่ถูกที่สุดเพียงข้อเดียว</p>
-  <div id="lang"></div>
+  <div id="mc"></div>
 
   <div class="actions">
     <button class="primary" id="submit">ส่งคำตอบปรนัย และดูเฉลย</button>
   </div>
   <section class="result" id="result" aria-live="polite"></section>
 
-  <h2 class="part" id="part3"><span class="tag" style="background:var(--write)">ตอนที่ 3</span> เขียนตอบ (ข้อ 31–32)</h2>
-  <p class="lead">เขียนในกล่อง ระบุชื่อหลักธรรมให้ถูกและยกตัวอย่างประกอบทุกครั้ง เขียนเสร็จแล้วกด “ดูแนวคำตอบ” แล้วติ๊กประเด็นที่ตัวเองเขียนถึงเพื่อให้คะแนนตัวเอง</p>
+  <h2 class="part" id="part3"><span class="tag" style="background:var(--write)">ตอนที่ 2</span> เขียนตอบ (2 ข้อ)</h2>
+  <p class="lead">เขียนเป็นภาษาอังกฤษในกล่อง เสร็จแล้วกด “ดูแนวคำตอบ” แล้วติ๊กประเด็นที่ตัวเองเขียนถึงเพื่อให้คะแนนตัวเอง</p>
   <div id="write"></div>
 
   <div class="actions">
@@ -140,56 +137,74 @@
     <button class="ghost" id="reset">ล้างคำตอบทั้งหมด เริ่มใหม่</button>
   </div>
 
-  <footer>ข้อสอบแต่งขึ้นใหม่ตามแนวที่ครูให้ ไม่ใช่ข้อสอบจริง</footer>
+  <footer>ข้อสอบและบทอ่านแต่งขึ้นใหม่ตามแนว ไม่ใช่ข้อสอบจริง · คะแนนข้อละ 1 และ 4 กำหนดไว้เพื่อฝึกเท่านั้น</footer>
 </main>
 
 <script>
-const LIT = [
- {s:"We are going to walk in a forest with a lot of mosquitoes. We should bring some ______.",o:["insect repellent","sunscreen","binoculars","luggage"],a:0,w:"insect repellent = ยากันแมลง/ยุง"},
- {s:"It will be very hot at the beach. Put on some ______ to protect your skin from the sun.",o:["first aid kit","sunscreen","insect repellent","passport"],a:1,w:"sunscreen = ครีมกันแดด"},
- {s:"Which sentence is correct?",o:["I have three luggages.","I have three pieces of luggage.","I have three luggage.","I have a luggages."],a:1,w:"luggage เป็นนามนับไม่ได้ → three pieces of luggage"},
- {s:"Tom wants to watch birds on a tree far away. He needs a pair of ______.",o:["cameras","binoculars","passports","sunscreens"],a:1,w:"binoculars = กล้องส่องทางไกล ใช้รูปพหูพจน์ a pair of binoculars"},
- {s:"You must show your ______ at the airport when you travel to another country.",o:["camera","passport","luggage","first aid kit"],a:1,w:"passport = หนังสือเดินทาง"},
- {s:"I want to take photos of the beautiful mountains, so I will bring my ______.",o:["camera","binoculars","insect repellent","sunscreen"],a:0,w:"camera = กล้องถ่ายรูป (binoculars ใช้ส่องดู ไม่ได้ถ่ายรูป)"},
- {s:"This restaurant won the “Best Thai Food” prize last year. It is an ______ restaurant.",o:["handmade","award-winning","hot and sunny","first aid"],a:1,w:"award-winning = ที่ได้รับรางวัล"},
- {s:"These bags were not made by machines. My grandmother made them herself. They are ______.",o:["award-winning","handmade","machine-made","sunny"],a:1,w:"handmade = ทำด้วยมือ"},
- {s:"“There are no clouds and the temperature is 38°C.” What is the weather like?",o:["cold and rainy","hot and sunny","cool and windy","cloudy and foggy"],a:1,w:"hot and sunny = ร้อนและแดดจัด"},
- {s:"Your friend cut his finger during the camping trip. What do you need?",o:["a first aid kit","a passport","binoculars","luggage"],a:0,w:"first aid kit = ชุดปฐมพยาบาล (สะกด aid)"},
- {s:"I think it ______ tomorrow. Look at those dark clouds.",o:["will rain","will have rained","will have been raining","rained"],a:0,w:"คาดเดาอนาคตทั่วไป → Future Simple: will + V1"},
- {s:"“The phone is ringing.” — “OK, I ______ it.”",o:["will be answering","will answer","will have answered","will have been answering"],a:1,w:"ตัดสินใจทันที ณ ตอนพูด → will + V1"},
- {s:"I promise I ______ you with your homework.",o:["will help","will be helping","will have helped","will have been helping"],a:0,w:"สัญญา → will + V1"},
- {s:"Don't call me at 9 p.m. tonight. I ______ the football match.",o:["will watch","will be watching","will have watched","watch"],a:1,w:"กำลังทำ ณ เวลาหนึ่งในอนาคต (at 9 p.m.) → will be + V-ing"},
- {s:"This time next week, we ______ on the beach in Phuket.",o:["will lie","will have lain","will be lying","will have been lying"],a:2,w:"this time next week → Future Continuous"},
- {s:"At 10 a.m. tomorrow, the students ______ the English exam.",o:["will be taking","will have taken","took","have taken"],a:0,w:"at + เวลา ในอนาคต (กำลังสอบอยู่) → will be taking"},
- {s:"By the end of this month, she ______ her project.",o:["will finish","will be finishing","will have finished","finishes"],a:2,w:"by + เวลา (เสร็จก่อนเวลานั้น) → will have + V3"},
- {s:"By the time we arrive at the cinema, the movie ______.",o:["will start","will be starting","will have started","starts"],a:2,w:"by the time + Present Simple, … will have V3 (หนังเริ่มไปแล้วก่อนเราถึง)"},
- {s:"By next June, I ______ English at this school for six years.",o:["will study","will be studying","will have studied for","will have been studying"],a:3,w:"by … + for (ระยะเวลาต่อเนื่อง) → will have been + V-ing"},
- {s:"By the time you wake up, I ______ for five hours.",o:["will drive","will be driving","will have been driving","drive"],a:2,w:"ทำต่อเนื่อง 5 ชั่วโมงจนถึงเวลาที่คุณตื่น → will have been driving"}
+// ข้อจับผิด: ใส่ [ ] ครอบส่วนที่ขีดเส้นใต้ 4 จุด ตัวเลือกคงลำดับตามประโยค
+const err=(t,a,w)=>({s:t.replace(/\[(.+?)\]/g,"<u>$1</u>"),o:[...t.matchAll(/\[(.+?)\]/g)].map(m=>m[1]),a,w,fix:true});
+const SECS = [
+{t:"คำศัพท์ (ข้อ 1–10)",n:"คำศัพท์",lead:"เลือกคำที่เหมาะกับสถานการณ์ที่สุด",q:[
+ {s:"There are a lot of mosquitoes in the forest, so don't forget to put on some ______.",o:["insect repellent","sunscreen","binoculars","luggage"],a:0,w:"mosquitoes → insect repellent = ยากันแมลง"},
+ {s:"You should always keep a ______ in your car in case of an emergency.",o:["passport","first aid kit","camera","sunscreen"],a:1,w:"emergency → first aid kit = ชุดปฐมพยาบาล"},
+ {s:"Before sunbathing on the beach, put on some ______ and wear your sunglasses.",o:["insect repellent","first aid kit","sunscreen","luggage"],a:2,w:"sunbathing → sunscreen = ครีมกันแดด"},
+ {s:"When you travel abroad, you need a ______ as identification.",o:["camera","passport","first aid kit","luggage"],a:1,w:"abroad / identification → passport = หนังสือเดินทาง"},
+ {s:"The airline damaged my ______, so it paid me some money for new suitcases.",o:["luggage","passport","sunscreen","binoculars"],a:0,w:"airline / suitcases → luggage = กระเป๋าเดินทาง (นับไม่ได้ ไม่เติม s)"},
+ {s:"At the nature reserve, we used ______ to watch the wild elephants from far away.",o:["cameras","passports","first aid kits","binoculars"],a:3,w:"watch … from far away → binoculars = กล้องส่องทางไกล"},
+ {s:"Many tourists carry ______ to take pictures of their holidays.",o:["binoculars","cameras","passports","sunscreens"],a:1,w:"take pictures → cameras = กล้องถ่ายรูป"},
+ {s:"She is an ______ writer. Her last novel won first prize.",o:["award-winning","handmade","hot and sunny","insect repellent"],a:0,w:"won first prize → award-winning = ที่ได้รับรางวัล"},
+ {s:"No machines were used to make this carpet. It is completely ______.",o:["award-winning","sunny","handmade","damaged"],a:2,w:"no machines → handmade = ทำด้วยมือ"},
+ {s:"In the desert, the weather during the day is usually ______.",o:["cold and snowy","wet and windy","cool and cloudy","hot and sunny"],a:3,w:"desert → hot and sunny = ร้อนและแดดจัด"}
+]},
+{t:"ไวยากรณ์เรื่องอนาคต (ข้อ 11–20)",n:"อนาคต",lead:"ดูคำบอกเวลาและเจตนาของผู้พูด",q:[
+ {s:"“It's cold in here.” — “Don't worry. I ______ the window for you.”",o:["will close","am going to close","will have closed","will be closing"],a:0,w:"ตัดสินใจตอนพูด → will + V1"},
+ {s:"I hope you ______ the exam next week.",o:["will have been passing","will pass","are passing","will be passing"],a:1,w:"I hope / I think → will + V1"},
+ {s:"We have already made plans. We ______ Chiang Mai next weekend.",o:["is going to visit","are going to visit","going to visit","will to visit"],a:1,w:"already made plans → be going to · ประธาน We ใช้ are"},
+ {s:"My sister has decided on her future. She ______ medicine at university.",o:["are going to study","is going to study","is going to studying","will be study"],a:1,w:"decided → be going to + V1 · ประธาน She ใช้ is"},
+ {s:"Please don't call me at 7:30 tonight. I ______ dinner with my family then.",o:["have","will have had","will be having","will have been having"],a:2,w:"At 7:30 tonight (กำลังทำอยู่ ณ เวลานั้น) → will be + V-ing"},
+ {s:"At this time tomorrow, they ______ over the ocean to Japan.",o:["will be flying","fly","have flown","will have been flown"],a:0,w:"at this time tomorrow → will be + V-ing"},
+ {s:"Fah has read 19 books this year. If she finishes one more tomorrow, she ______ 20 books.",o:["will be reading","is reading","will have been reading","will have read"],a:3,w:"ครบจำนวน ณ จุดหนึ่งในอนาคต → will have + V3"},
+ {s:"By the end of this month, the workers ______ the new bridge, and it will be ready to use.",o:["will have finished","will be finishing","are finishing","will have been finishing"],a:0,w:"by + เวลา และเสร็จแล้ว → will have + V3"},
+ {s:"By six o'clock this evening, he ______ for five hours without a break.",o:["will be driving","is going to drive","will have been driving","is driving"],a:2,w:"by … + for five hours → will have been + V-ing"},
+ {s:"Next June, Mr. Lee ______ at this school for twenty years.",o:["will teach","will have been teaching","is going to teach","will be teaching"],a:1,w:"ต่อเนื่อง for twenty years จนถึงจุดหนึ่ง → will have been + V-ing"}
+]},
+{t:"จับผิดไวยากรณ์ Error Identification (ข้อ 21–30)",n:"จับผิด",lead:"เลือกส่วนที่ขีดเส้นใต้ซึ่งผิดหลักไวยากรณ์ (ผิดเพียงจุดเดียว)",q:[
+ err("The new teacher is both [kind] [and] [patience] with [her students].",2,"both … and … ต้องเป็นคำชนิดเดียวกัน: kind (adj.) คู่กับ <b>patient</b> (adj.) ไม่ใช่ patience (n.)"),
+ err("The heavy rain was [responsibility] [for] the flood [that] [damaged] many houses.",0,"หลัง was ต้องเป็น adj.: <b>responsible</b> for = เป็นสาเหตุของ · responsibility เป็นคำนาม"),
+ err("The accident [reported] [on] the news [last night] by [a local journalist].",0,"อุบัติเหตุ “ถูกรายงาน” → <b>was reported</b>"),
+ err("Noise [from the street] can [reduce] [by] [planting] more trees.",1,"เสียง “ถูกทำให้ลดลง” → can <b>be reduced</b>"),
+ err("This insect [looks like] a leaf, [so] it [rarely sees] [by] its enemies.",2,"แมลง “ถูกมองเห็น” → <b>is rarely seen</b> by"),
+ err("[Many people] believe [that] this new phone is [superior] [than] the old one.",3,"ต้องใช้ superior <b>to</b> ไม่ใช่ than"),
+ err("Mount Everest is [the] [higher] mountain [in] [the world].",1,"เทียบทั้งโลก ใช้ขั้นสูงสุด → the <b>highest</b>"),
+ err("Nida is [the more] [hard-working] student [in] [our class].",0,"เทียบทั้งห้อง ใช้ขั้นสูงสุด → <b>the most</b> hard-working"),
+ err("[Because] she practises every day, she [speaks] English [very] [fluent].",3,"ขยายกริยา speaks ต้องใช้ adverb → <b>fluently</b>"),
+ err("My brother likes [both] swimming [and] [cooking], and he is also [interesting] in music.",3,"คนรู้สึกสนใจ → <b>interested</b> in · interesting = น่าสนใจ")
+]},
+{t:"บทสนทนาในสถานการณ์ต่าง ๆ (ข้อ 31–35)",n:"บทสนทนา",lead:"ดูสถานที่และความสัมพันธ์ของผู้พูด แล้วเลือกคำตอบที่สุภาพและเหมาะที่สุด",q:[
+ {s:"<b>In a dormitory</b><br>Roommate: I'm not very good at ironing my shirts.<br>You: ______",o:["That's your problem.","No worries. I can give you a hand.","May I take your order?","I'm afraid he's not in."],a:1,w:"รูมเมตบอกว่าไม่ถนัดงานบ้าน → อาสาช่วยแบบเป็นกันเอง (give you a hand = ช่วย)"},
+ {s:"<b>At a restaurant</b><br>Customer: Good evening. A table for two, please.<br>Waiter: ______",o:["What do you want?","You are late.","Certainly. This way, please. Here is the menu.","See you at the office."],a:2,w:"พนักงานต้อนรับลูกค้า → เชิญและยื่นเมนูให้ก่อน ส่วน What do you want? ไม่สุภาพ"},
+ {s:"<b>At the office</b><br>New employee: Hi, I'm Ben. Today is my first day here.<br>You: ______",o:["Welcome to the team! I'm sure you'll settle in quickly.","Why are you here?","This job is too difficult for you.","Sorry, we are fully booked."],a:0,w:"ทักทายพนักงานใหม่ → ต้อนรับและให้กำลังใจ (settle in = ปรับตัว)"},
+ {s:"<b>In the library</b><br>Friend: Would you like to have lunch with us now?<br>You: ______",o:["No. Go away.","Yes, I had lunch yesterday.","I don't like you.","I'd love to, but I have to finish this report."],a:3,w:"อยากไปแต่ไปไม่ได้ → I'd love to, <b>but</b> + เหตุผล"},
+ {s:"<b>On the phone</b><br>Caller: Hello. May I speak to Ms. Suda, please?<br>You: ______",o:["I don't know. Bye.","I'm sorry, she's not in. Would you like to leave a message?","Yes, I am speaking English.","Who cares?"],a:1,w:"คนที่ต้องการคุยไม่อยู่ → เสนอรับฝากข้อความ (leave / take a message)"}
+]},
+{t:"การอ่านจับใจความ (ข้อ 36–40)",n:"การอ่าน",lead:"อ่านบทความเรื่องวัคซีนป้องกันเชื้อ E. coli แล้วตอบคำถาม",
+ pass:"<p>Scientists have taken an important first step towards a vaccine against a dangerous type of <i>E. coli</i>. This <b>pathogen</b> lives in the intestines of cattle and can <b>contaminate</b> meat, milk and vegetables. People who eat the dirty food may become seriously ill.</p><p>In a <b>preliminary study</b>, a small group of healthy adult volunteers received the new vaccine. Their bodies soon produced antibodies, and in test tubes these antibodies killed the bacteria. However, the researchers do not yet know whether the antibodies can do the same inside the human body.</p><p>They also plan to test the vaccine in cattle, because protecting the animals could stop the bacteria from reaching our food. Much more research is needed before anyone can use the vaccine.</p>",q:[
+ {s:"What is the passage mainly about?",o:["A vaccine that is now sold in every country","An early step towards a vaccine that may prevent <i>E. coli</i> infection","How to cook meat safely at home","Why people should stop drinking milk"],a:1,w:"important <b>first step</b> → เป็นเพียงก้าวเริ่มต้น อาจป้องกันได้ในอนาคต"},
+ {s:"What does “preliminary study” suggest?",o:["The research is complete.","The study was a failure.","More research still has to be done.","The study was done only on cattle."],a:2,w:"preliminary = ขั้นต้น → ยังต้องวิจัยต่อ (Much more research is needed)"},
+ {s:"What was successful at this stage?",o:["The volunteers' antibodies killed the bacteria in test tubes.","The vaccine cured sick patients.","The vaccine removed <i>E. coli</i> from all cattle.","The antibodies were proved to kill the bacteria inside the human body."],a:0,w:"สำเร็จในหลอดทดลองเท่านั้น ยังไม่รู้ผลในร่างกายคน และยังต้องทดสอบในวัว"},
+ {s:"The word “contaminate” is closest in meaning to ______.",o:["make clean","make cheaper","make fresh","make dirty or unsafe"],a:3,w:"contaminate = ทำให้ปนเปื้อน"},
+ {s:"What is a “pathogen”?",o:["A medicine for animals","A person who joins a study","A germ that causes disease","A kind of healthy food"],a:2,w:"pathogen = เชื้อโรค / จุลินทรีย์ที่ทำให้เกิดโรค"}
+]}
 ];
-
-const LANG = [
- {s:"Which is the structure of the <b>Future Perfect Continuous</b> tense?",o:["will + V1","will be + V-ing","will have + V3","will have been + V-ing"],a:3,w:"Future Simple = will V1 · Future Continuous = will be V-ing · Future Perfect = will have V3 · Future Perfect Continuous = will have been V-ing"},
- {s:"Which sentence is in the <b>Future Continuous</b> tense?",o:["She will visit her aunt.","She will be visiting her aunt at noon.","She will have visited her aunt by noon.","She will have been visiting her aunt for an hour."],a:1,w:"will be + V-ing = Future Continuous"},
- {s:"Which sentence is in the <b>Future Perfect</b> tense?",o:["They will build a new bridge.","They will be building a new bridge next month.","They will have built a new bridge by 2028.","They will have been building it for two years."],a:2,w:"will have + V3 = Future Perfect"},
- {s:"Choose the correct sentence.",o:["By tomorrow, I will finish the report already.","By tomorrow, I will have finished the report.","By tomorrow, I will be finish the report.","By tomorrow, I will have finishing the report."],a:1,w:"by tomorrow → will have + V3 (finished)"},
- {s:"“Will you ______ the car tonight? I'd like to borrow it.”",o:["use","be using","have used","have been used"],a:1,w:"ถามแผน/สิ่งที่กำลังจะทำอยู่ ณ เวลาหนึ่งอย่างสุภาพ → Will you be using …?"},
- {s:"In 2030, my father ______ at this company for 25 years.",o:["will work","will be working","will have been working","is working"],a:2,w:"ทำต่อเนื่อง 25 ปีจนถึงปี 2030 → will have been working"},
- {s:"Take an umbrella ______ it rains.",o:["so that","in case","because of","although"],a:1,w:"เตรียมไว้เผื่อฝนตก → in case"},
- {s:"She saved money ______ she could travel to Japan.",o:["in case","so that","because of","unless"],a:1,w:"บอกจุดประสงค์ (เพื่อที่จะไปญี่ปุ่น) → so that + could"},
- {s:"Bring a first aid kit in case someone ______ hurt.",o:["will get","gets","would get","getting"],a:1,w:"หลัง in case ใช้ Present Simple ไม่ใช้ will → gets"},
- {s:"I spoke slowly so that everyone ______ understand me.",o:["could","in case","will have","is"],a:0,w:"so that + S + can/could + V1 · ประโยคเป็นอดีต (spoke) จึงใช้ could"}
-];
-
 const WRITE = [
- {s:"(หน้า 27 ข้อ 7 — so that / in case) จงเชื่อมประโยคต่อไปนี้ด้วย <b>so that</b> หรือ <b>in case</b> ให้ถูกต้อง<br>1) I'll take some insect repellent. There may be mosquitoes in the forest.<br>2) She brought her binoculars. She wanted to watch the birds.",
-  k:[["ข้อ 1 เลือก in case ถูกต้อง",2],["ข้อ 1 หลัง in case ใช้ Present Simple (there are) ไม่ใช้ will",2],["ข้อ 2 เลือก so that ถูกต้อง",2],["ข้อ 2 ใช้ could/would + V1 ถูกต้อง (ประโยคอดีต)",2]],
-  m:"1) I'll take some insect repellent in case there are mosquitoes in the forest.<br>2) She brought her binoculars so that she could watch the birds."},
- {s:"If you were the Prime Minister, which problem would you solve first and why? (เช่น pollution, PM2.5, environment, education, poverty, economy) — เขียนเป็นภาษาอังกฤษอย่างน้อย 5–6 ประโยค",
-  k:[["บอกปัญหาที่เลือกชัดเจน (If I were the Prime Minister, I would solve … first.)",2],["ให้เหตุผลอย่างน้อย 2 ข้อ (This is because … / Moreover …)",2],["เสนอวิธีแก้อย่างน้อย 2 วิธี (I would …)",2],["ไวยากรณ์และการเรียบเรียง: If I were … I would + V1, มีบทสรุป",2]],
-  m:"If I were the Prime Minister, I would solve the problem of PM2.5 first. This is because dirty air causes serious health problems, especially for children and old people. Moreover, it hurts tourism and the economy. To solve this problem, I would stop the burning of crops and help farmers find other ways to get rid of waste. I would also improve public transport so that people use fewer cars. In conclusion, I believe clean air will make Thailand a healthier place to live."}
+ {s:"จงเชื่อมประโยคแต่ละคู่ด้วย <b>in case</b> หรือ <b>so that</b> ให้ถูกต้อง<br>1) Take an umbrella. It might rain.<br>2) I'm saving money. I want to buy a new laptop.<br>3) We should take a first aid kit. Someone might get hurt.<br>4) She spoke slowly. She wanted everyone to understand her.",
+  k:[["ข้อ 1 ใช้ in case + it rains (ไม่ใช้ will)",2],["ข้อ 2 ใช้ so that + I can",2],["ข้อ 3 ใช้ in case + someone gets hurt",2],["ข้อ 4 ใช้ so that + could (ประโยคอดีต)",2]],
+  m:"1) Take an umbrella <b>in case</b> it rains.<br>2) I'm saving money <b>so that</b> I can buy a new laptop.<br>3) We should take a first aid kit <b>in case</b> someone gets hurt.<br>4) She spoke slowly <b>so that</b> everyone could understand her."},
+ {s:"If you were the Prime Minister of Thailand, which problem would you want to solve first? Why?",
+  k:[["ขึ้นต้นด้วย If I were the Prime Minister of Thailand, I would solve … first",2],["ระบุปัญหาชัดเจน 1 เรื่อง",2],["ให้เหตุผล 1–2 ประโยค ว่าทำไมปัญหานี้สำคัญ",2],["บอกผลดีต่อประชาชนหรือประเทศถ้าแก้ได้ และไวยากรณ์ถูกต้อง",2]],
+  m:"If I were the Prime Minister of Thailand, I would solve the problem of education first because many children in rural areas cannot go to good schools. Education is important because it helps people get better jobs. If every child had a good education, families would have a better life and our country would develop faster."}
 ];
-
-const KEY = "eng-m6-guide-v1";
+const KEY = "eng-m6-guide-v2";
 const TH = ["1","2","3","4","5"];
 let state = JSON.parse(localStorage.getItem(KEY) || "{}");
 state.mc = state.mc || {}; state.wr = state.wr || {}; state.ck = state.ck || {};
@@ -220,9 +235,9 @@ function renderMC(list, el, start, color){
 function renderWR(){
   const el = document.getElementById("write");
   el.innerHTML = WRITE.map((q,i)=>{
-    const n = 31+i;
+    const n = 41+i;
     return `<article class="q w" id="q${n}" style="--c:var(--write)">
-      <div class="no">ข้อ ${n}<span>4 คะแนน</span></div>
+      <div class="no">ข้อเขียนที่ ${i+1}<span>4 คะแนน</span></div>
       ${poemHTML(q.p)}
       <div class="stem">${q.s}</div>
       <textarea data-n="${n}" placeholder="เขียนคำตอบที่นี่..."></textarea>
@@ -241,16 +256,20 @@ function renderWR(){
 
 // สลับตัวเลือกแบบคงที่ (ทุกคนเห็นลำดับเดียวกัน) ยกเว้นข้อที่ตัวเลือกเป็นตัวเลขเรียงกัน
 function seeded(seed){ return ()=>{ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }; }
-[...LIT, ...LANG].forEach((q,i)=>{
-  if(/^\d+ ชนิด$/.test(q.o[0])) return;
+const ALL = SECS.flatMap(x=>x.q);
+ALL.forEach((q,i)=>{
+  if(q.fix) return;
   const r=seeded(7919*(i+3)), idx=q.o.map((_,j)=>j);
   for(let j=idx.length-1;j>0;j--){ const k=Math.floor(r()*(j+1)); [idx[j],idx[k]]=[idx[k],idx[j]]; }
   q.o=idx.map(j=>q.o[j]); q.a=idx.indexOf(q.a);
 });
-renderMC(LIT, document.getElementById("lit"), 1, "var(--lit)");
-renderMC(LANG, document.getElementById("lang"), 21, "var(--lang)");
+let from=1;
+SECS.forEach((x,i)=>{
+  x.from=from; const c=i%2?"var(--lang)":"var(--lit)";
+  document.getElementById("mc").insertAdjacentHTML("beforeend",`<h2 class="part" id="sec${i+1}"><span class="tag" style="background:${c}">ตอนที่ 1.${i+1}</span> ${x.t}</h2><p class="lead">${x.lead}</p>${x.pass?`<div class="passage" lang="en">${x.pass}</div>`:""}<div id="g${i+1}"></div>`);
+  renderMC(x.q, document.getElementById("g"+(i+1)), from, c); from+=x.q.length;
+});
 renderWR();
-const ALL = [...LIT, ...LANG];
 
 // restore
 for(const [n,j] of Object.entries(state.mc)){
@@ -259,7 +278,7 @@ for(const [n,j] of Object.entries(state.mc)){
 }
 document.querySelectorAll("textarea").forEach(t=>{ t.value = state.wr[t.dataset.n] || ""; count(t); });
 document.querySelectorAll(".check input").forEach(c=>{ c.checked = !!state.ck[c.dataset.n+"-"+c.dataset.j]; });
-WRITE.forEach((_,i)=>wscore(31+i));
+WRITE.forEach((_,i)=>wscore(41+i));
 document.getElementById("name").value = state.name || "";
 document.getElementById("no").value = state.no || "";
 
@@ -272,8 +291,8 @@ function wscore(n){
 }
 function progress(){
   const k = Object.keys(state.mc).length;
-  document.getElementById("progbar").style.width = (k/30*100)+"%";
-  document.getElementById("progtxt").textContent = `ตอบแล้ว ${k}/30`;
+  document.getElementById("progbar").style.width = (k/40*100)+"%";
+  document.getElementById("progtxt").textContent = `ตอบแล้ว ${k}/40`;
 }
 progress();
 
@@ -297,7 +316,7 @@ document.addEventListener("input", e=>{
 });
 
 function mark(){
-  document.querySelectorAll("#lit .q, #lang .q").forEach(card=>{
+  document.querySelectorAll("#mc .q").forEach(card=>{
     const n = +card.id.slice(1), q = ALL[n-1], pick = state.mc[n];
     card.classList.add("done");
     card.classList.toggle("missed", pick!==q.a);
@@ -310,20 +329,18 @@ function mark(){
   });
 }
 function showResult(){
-  let lit=0, lang=0;
-  ALL.forEach((q,i)=>{ if(state.mc[i+1]===q.a){ i<20?lit++:lang++; } });
-  const mc=lit+lang;
-  const wr=WRITE.reduce((a,_,i)=>a+wscore(31+i),0);
-  const blank=30-Object.keys(state.mc).length;
+  const got=SECS.map(x=>x.q.filter((q,i)=>state.mc[x.from+i]===q.a).length);
+  const mc=got.reduce((a,b)=>a+b,0);
+  const wr=WRITE.reduce((a,_,i)=>a+wscore(41+i),0);
+  const blank=40-Object.keys(state.mc).length;
   const el=document.getElementById("result");
   el.innerHTML=`<h3>ผลคะแนนปรนัย ${state.name?("— "+state.name.replace(/[<>&]/g,"")):""}</h3>
-    <div class="big">${mc} <small style="font-size:20px;color:var(--muted)">/ 30</small></div>
+    <div class="big">${mc} <small style="font-size:20px;color:var(--muted)">/ 40</small></div>
     <div class="grid">
-      <div>ข้อ 1–20 ถูก <b>${lit}</b>/20</div>
-      <div>ข้อ 21–30 ถูก <b>${lang}</b>/10</div>
+      ${SECS.map((x,i)=>`<div>${x.n} <b>${got[i]}</b>/${x.q.length}</div>`).join("")}
       <div>ไม่ได้ตอบ <b>${blank}</b> ข้อ</div>
       <div>เขียนตอบ (ให้ตัวเอง) <b>${wr}</b>/8</div>
-      <div>รวมประมาณ <b>${mc+wr}</b>/38</div>
+      <div>รวมประมาณ <b>${mc+wr}</b>/48</div>
     </div>
     <p style="margin:12px 0 0;font-size:16px;color:var(--muted)">กดเลขข้อเพื่อกระโดดไปดูเฉลย (เขียว = ถูก, แดง = ผิด)</p>
     <div class="jump">${ALL.map((q,i)=>`<a href="#q${i+1}" class="${state.mc[i+1]===q.a?"r":"x"}">${i+1}</a>`).join("")}</div>`;
@@ -331,7 +348,7 @@ function showResult(){
 }
 
 document.getElementById("submit").onclick=()=>{
-  const blank=30-Object.keys(state.mc).length;
+  const blank=40-Object.keys(state.mc).length;
   if(!state.submitted && blank>0 && !confirm(`ยังไม่ได้ตอบอีก ${blank} ข้อ ส่งเลยไหม?`)) return;
   state.submitted=true; save(); mark(); showResult();
   document.getElementById("result").scrollIntoView({block:"start"});
